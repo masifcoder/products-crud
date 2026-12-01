@@ -10,6 +10,14 @@ class ProductController extends Controller
     public function index() {
 
         $products = Product::latest()->get();
+        // $products = Product::latest()->limit(1)->get();
+        // $products = Product::where("product_price", ">", 500)->get();
+        // $products = Product::findOrFail(5);
+        // dd($products);
+
+        // $products = Product::where('product_name', 'like', '%logitech%')->get();
+       //dd($products);
+
 
         //return view('products.index', ['products' => $products]);
         return view('products.index', compact('products'));
@@ -39,6 +47,15 @@ class ProductController extends Controller
 
         return redirect()->route('products.index')->with('success', 'Product created successfully.');
 
+
+    }
+
+    // delete a product
+    public function destroy(Product $product) {
+
+            $product->delete();
+
+            return redirect()->route("products.index")->with("success", "Product successfully deleted");
 
     }
 

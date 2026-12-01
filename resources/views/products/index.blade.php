@@ -83,20 +83,31 @@
             </thead>
             <tbody>
 
-                @foreach ($products as $product)
+                @if ( $products !== null && count($products) > 0)
+                    @foreach ($products as $product)
+                        <tr>
+                            <th scope="row">{{ $product->id }}</th>
+                            <td>{{ $product->product_name }}</td>
+                            <td>{{ $product->product_price }}</td>
+                            <td>
+                                <a class="btn-subtle theme-primary btn-sm" href="/product/view">View</a>
+                                <a class="btn-subtle theme-warning btn-sm" href="/product/edit">Edit</a>
+                                {{-- <a class="btn-subtle theme-danger btn-sm" href="{{ route("products.destroy",$product ) }}">Delete</a> --}}
+                                <form class="d-inline" method="post" action="{{ route('products.destroy', $product) }}"
+                                    onsubmit="return confirm('Delete this product?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn-subtle theme-danger btn-sm">Delete</button>
+                                </form>
+
+                            </td>
+                        </tr>
+                    @endforeach
+                @else
                     <tr>
-                        <th scope="row">{{ $product->id }}</th>
-                        <td>{{ $product->product_name }}</td>
-                        <td>{{ $product->product_price }}</td>
-                        <td>
-                            <a class="btn-subtle theme-primary btn-sm" href="/product/view">View</a>
-                            <a class="btn-subtle theme-warning btn-sm" href="/product/edit">Edit</a>
-                            <a class="btn-subtle theme-danger btn-sm" href="/product/delete">Delete</a>
-
-
-                        </td>
+                        <td colspan="4">No products found</td>
                     </tr>
-                @endforeach
+                @endif
 
             </tbody>
         </table>

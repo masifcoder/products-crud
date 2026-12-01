@@ -10,3 +10,6 @@ Route::get("/create", [ProductController::class, "create"])->name("products.crea
 
 // sending form data to this url
 Route::post("/store", [ProductController::class, "store"])->name("products.store");
+
+// delete a product
+Route::delete("/products/{product}", [ProductController::class, "destroy"])->name("products.destroy");
