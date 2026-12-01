@@ -69,7 +69,7 @@
                 @csrf
                 <div class="form-field">
                     <label for="exampleFormControlInput1" class="form-label">Product Name</label>
-                    <input type="text" name="product_name" class="form-control" id="exampleFormControlInput1">
+                    <input type="text" value="{{ old("product_name") }}" name="product_name" class="form-control" id="exampleFormControlInput1">
                     @error('product_name')
                         <div class="alert theme-danger" role="alert">
                             <p>{{ $message }}</p>
@@ -78,7 +78,7 @@
                 </div>
                 <div class="form-field">
                     <label for="exampleFormControlInput1" class="form-label">Product Price</label>
-                    <input type="number" name="product_price" class="form-control" id="exampleFormControlInput1">
+                    <input type="number" value="{{ old("product_price") }}" name="product_price" class="form-control" id="exampleFormControlInput1">
                     @error('product_price')
                         <div class="alert theme-danger" role="alert">
                             <p>{{ $message }}</p>
@@ -87,7 +87,9 @@
                 </div>
                 <div class="form-field">
                     <label for="exampleFormControlTextarea2" class="form-label">Product Description</label>
-                    <textarea class="form-control" name="product_desc" id="exampleFormControlTextarea2" rows="4"></textarea>
+                    <textarea class="form-control" name="product_desc" id="exampleFormControlTextarea2" rows="4">
+                        {{ old("product_desc") }}
+                    </textarea>
                      @error('product_desc')
                         <div class="alert theme-danger" role="alert">
                             <p>{{ $message }}</p>

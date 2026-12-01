@@ -13,3 +13,9 @@ Route::post("/store", [ProductController::class, "store"])->name("products.store
 
 // delete a product
 Route::delete("/products/{product}", [ProductController::class, "destroy"])->name("products.destroy");
+
+// show update form
+Route::get("/product/edit/{product}", [ProductController::class, "edit"] )->name("products.edit");
+
+// store/updated product data
+Route::put("/product/update/{product}", [ProductController::class, "update"])->name("products.update");

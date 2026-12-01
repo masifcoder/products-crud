@@ -91,7 +91,7 @@
                             <td>{{ $product->product_price }}</td>
                             <td>
                                 <a class="btn-subtle theme-primary btn-sm" href="/product/view">View</a>
-                                <a class="btn-subtle theme-warning btn-sm" href="/product/edit">Edit</a>
+                                <a class="btn-subtle theme-warning btn-sm" href="{{ route("products.edit", $product->id) }}">Edit</a>
                                 {{-- <a class="btn-subtle theme-danger btn-sm" href="{{ route("products.destroy",$product ) }}">Delete</a> --}}
                                 <form class="d-inline" method="post" action="{{ route('products.destroy', $product) }}"
                                     onsubmit="return confirm('Delete this product?');">
