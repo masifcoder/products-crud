@@ -10,7 +10,7 @@ class ProductController extends Controller
     public function index()
     {
 
-        $products = Product::latest()->get();
+        $products =  Product::latest()->get();
         // $products = Product::latest()->limit(1)->get();
         // $products = Product::where("product_price", ">", 500)->get();
         // $products = Product::findOrFail(5);
@@ -20,7 +20,9 @@ class ProductController extends Controller
         // dd($products);
 
         // return view('products.index', ['products' => $products]);
+
         return view('products.index', compact('products'));
+        // return view('products.index', ['products' => $products, 'myAge' => $age]);
 
     }
 
@@ -81,5 +83,11 @@ class ProductController extends Controller
 
         return redirect()->route('products.index')->with('success', 'Product successfully updated');
 
+    }
+
+
+    public function viewProduct() {
+
+        return view("products.view");
     }
 }
